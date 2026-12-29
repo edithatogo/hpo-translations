@@ -1,6 +1,8 @@
 # Read-only conflict detection plan
 
-Status: in progress. The candidate remains unreceived and has no event witness.
+Status: in progress. PR #40 remains unreceived. Its original feature-branch
+push is witnessed; required Windows lint is held pending native validator
+compatibility and fresh receiving checks.
 
 ## Phase 0: Dependency, Blocker, Source, and Automation Gates
 
@@ -62,7 +64,7 @@ not the full Windows Pixi or repository payload scan. The renderer probe also
 passed its intended configuration and both expected refusal cases. Exact
 source, tree, command and report identities remain in the local evidence packet.
 
-- [ ] Commit the reviewed ready unit with the track identifier through the
+- [x] Commit the reviewed ready unit with the track identifier through the
   authorised coordinating lane. Retain candidate bytes and exact parent/tree.
 
 ## Phase 2: Independent review and hosted receiving
@@ -70,7 +72,7 @@ source, tree, command and report identities remain in the local evidence packet.
 - [ ] Run independent implementation, reliability and authority review against
   the bounded diff, specification, metadata, dependency graph and artifact
   contract. Resolve substantive findings and repeat affected validation.
-- [ ] Open the ordinary PR with exact validation, review, source identity,
+- [x] Open the ordinary PR with exact validation, review, source identity,
   payload policy and incomplete-gate evidence. Record PR and checks URLs.
 - [ ] Verify the actual existing QC translation checks, tests, Conductor checks,
   provenance/governance checks and lint; Docs validation; and privacy checks.
@@ -101,3 +103,63 @@ If existing policy prevents receiving or execution, retain the original
 diagnostic and hold. An ordinary reviewed revert can remove this bounded
 caller after receiving; no repository setting or source-governance decision
 is changed as a workaround.
+
+## Native workflow-validator compatibility
+
+The initial seven-path source was independently reviewed and published in
+[PR #40](https://github.com/edithatogo/hpo-translations/pull/40), head
+`ff98984d691d33e1c70db106b4843c566772465d`, tree
+`ce88b123290a03b7c229a9675fa03d36d4ec7b9b`. The actual Windows QC run
+[52554006157](https://github.com/edithatogo/hpo-translations/actions/runs/52554006157)
+tested merge `fdfc3c88fb9b3db257e2a55c9155453baeb704d5` with that same tree.
+Translation QC, Conductor validation, all 297 tests, and every subsequent
+ontology/governance/drift check passed. The final lint step failed because
+the locked rhysd/actionlint 1.7.12 parser rejects the caller's documented
+job-level `cache-mode: none` field. The original log SHA-256 is
+`0d082ce50a471855ea22dc2e42f2ea487d182335ff0c782fd8389a276f8617d3`;
+independent negative receipt SHA-256 is
+`ed4d84d789fd8bd1111ade399b1c02873d74732a0628974b951a8918e0d23e52`.
+Neither the successful tests nor the successful observer make this QC run
+successful.
+
+GitHub documents this cache restriction in its
+[workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idcache-mode).
+The original parser's [support PR #745](https://github.com/rhysd/actionlint/pull/745)
+was still open at inspection. Repository Standards already receives and runs
+the supported kjanat/actionlint 1.17.1 native component in its source-quality
+workflow. This bounded follow-through reuses that release for the existing
+Windows-only Pixi `actionlint-check` task. The task obtains the fixed Windows
+amd64 asset, verifies its SHA-256 before extracting only `actionlint.exe`,
+prints native executable identity, and invokes the same no-argument lint.
+Archive, executable, download and process budgets are bounded; a mismatch,
+missing binary, setup failure or native lint failure is a failed task.
+
+The [official release](https://github.com/kjanat/actionlint/releases/tag/v1.17.1)
+identifies asset `727138066`, `actionlint_1.17.1_windows_amd64.zip`,
+3,197,299 bytes, SHA-256
+`7a0e1a2466029df6b57e0e2690951a05339d05155fb7a4be80a8b14dc81586b8`.
+The existing Pixi dependency graph and lock remain unchanged, including the
+legacy parser package; the lint task now selects the supported native
+executable explicitly. No rule, workflow, source cache restriction or other
+QC task is excluded. No new platform, scheduler, writer or model is added.
+
+The four-path compatibility amendment owns this plan, `pixi.toml`, the small
+stdlib native runner and its focused tests. Authored transport fixtures
+exercise checksum/size/member refusal, platform refusal, default native
+arguments, exit propagation and temporary-file cleanup. They are not
+Windows-native execution evidence. Independent source review, actual
+checksum-verified Windows 1.17.1 execution of all repository workflows, and
+the unchanged complete QC/Docs/privacy gates remain required on the final
+candidate before ordinary receiving.
+
+Original Docs run `52554006004` passed Vale with zero errors, warnings or
+suggestions in 23 README/docs files; privacy run `52554005974` scanned all
+seven changed files without findings or skips. Feature push observer run
+`52553982058`, job `162603386345`, used the received controller at `47d11100`
+and observed PR #40's exact head/base pair as clear. Its original artifact
+`18157968544` has SHA-256
+`8ff82f1bf5179bc0378616fe43ddaf80944d7b14cfc04ce7de380aae1e2abf69`.
+It reports one repository, two controller API requests, no preparation,
+handoff or model execution, and ephemeral state. This witness precedes the
+compatibility amendment and default-branch receiving. It establishes no
+direct PR-target, nondefault-target, private or universal coverage.

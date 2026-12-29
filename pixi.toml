@@ -18,7 +18,7 @@ ty-check = { cmd = ".pixi/envs/default/Scripts/ty.exe check --python .pixi/envs/
 basedpyright-check = { cmd = ".pixi/envs/default/Scripts/basedpyright.exe scripts/", inputs = ["scripts/**/*.py", "pyproject.toml"] }
 typing-fast = { depends-on = ["ty-check"] }
 typing-canonical = { depends-on = ["basedpyright-check"] }
-actionlint-check = "actionlint"
+actionlint-check = ".pixi/envs/default/python.exe scripts/run_actionlint.py"
 lint = { depends-on = ["actionlint-check", "ruff-check", "ruff-format", "vale-check", "ty-check", "basedpyright-check"] }
 just = ".pixi/envs/default/bin/just.exe"
 cz = ".pixi/envs/default/Scripts/cz.exe"
