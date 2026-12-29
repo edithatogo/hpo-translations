@@ -30,6 +30,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 | `do_integration_20260623` | `phase_0_implemented_blocked` | `P1` | `open_ontology_download_review_required` | `translation_agents_20260622, ontology_network_20260623:phase_1_registry_schema` | `ontology_network_20260623:phase_3_identifier_network, ontology_network_20260623:phase_4_non_translation_outputs` | `ontology-source-governance` | `local_passing` | `codex_review_completed` | `not_opened` |
 | `oncotree_integration_20260623` | `phase_0_implemented_blocked` | `P1` | `open_api_terms_review_required` | `translation_agents_20260622, ontology_network_20260623:phase_1_registry_schema` | `ontology_network_20260623:phase_3_identifier_network, ontology_network_20260623:phase_4_non_translation_outputs` | `ontology-source-governance` | `local_passing` | `codex_review_completed` | `not_opened` |
 | `lddb_integration_20260623` | `phase_0_implemented_blocked` | `P3` | `source_authority_and_access_unknown` | `translation_agents_20260622, ontology_network_20260623:phase_1_registry_schema` | `ontology_network_20260623:phase_3_identifier_network, ontology_network_20260623:phase_4_non_translation_outputs` | `ontology-source-governance` | `local_passing` | `subagent_review_completed_fixes_applied` | `not_opened` |
+| `conflict_detection_20261229` | `in_progress` | `P1` | `open` | `migrate_to_pixi_20260622, conductor_validation_20260623` | `-` | `read-only-conflict-detection` | `not_started` | `pending_independent_review` | `not_opened` |
 <!-- conductor-automation-index:end -->
 
 ---
@@ -152,3 +153,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## [~] Track: Build a layered translation evidence, confidence, visualization, publication, and upstream-handoff platform
 *Link: [./tracks/evidence_confidence_platform_20260812/index.md](./tracks/evidence_confidence_platform_20260812/index.md)*
+
+---
+
+## [~] Track: Enroll the received read-only conflict-detection caller
+*Link: [./tracks/conflict_detection_20261229/index.md](./tracks/conflict_detection_20261229/index.md)*

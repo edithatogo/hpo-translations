@@ -89,3 +89,14 @@ Each track must define committed, generated, local-only, assessment-only, PR-saf
 - Add reproducibility capsules with commands, source versions, permitted checksums, local-only manifests, and validation outputs.
 - Add agent performance telemetry across Codex, opencode, agy, cline, mimo, local LLMs, and Hugging Face models where available, while avoiding repeated use of the same model beyond the defined triangulation cap.
 - Add release-readiness scoring that fails tracks with missing source governance, blocked payload policy, stale validation, unmerged PRs, or absent agent-panel assessment or accountable-maintainer decision record.
+
+## Read-only conflict detection increment
+
+`conflict_detection_20261229` reuses the existing Pixi foundation and Conductor
+validation tracks plus the received external Repository Standards controller
+`47d11100b2be3174c9f00d2031e532e3171eb304`. Its seven-path write scope owns only
+the caller and lifecycle records. Existing QC, Docs and privacy checks precede
+ordinary PR receiving. The local Windows-only Pixi gate is explicitly unavailable
+in Linux preparation; hosted results remain required. Installed source and actual
+event witnesses are separate gates. No ontology/translation track is blocked by
+this observer, and it grants no source-access, model or publication authority.
