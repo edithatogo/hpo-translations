@@ -1,0 +1,56 @@
+{
+  "track_id": "conflict_detection_20261229",
+  "status": "in_progress",
+  "depends_on": ["migrate_to_pixi_20260622", "conductor_validation_20260623"],
+  "blocks": [],
+  "branch": "feature/conflict-detection-20261229",
+  "pr_url": null,
+  "ci_status": "not_started",
+  "merge_status": "not_opened",
+  "last_commit": null,
+  "phase_review_status": "pending_independent_review",
+  "github_checks_url": null,
+  "merge_commit": null,
+  "known_blockers": ["Windows-only locked Pixi environment unavailable in local Linux preparation; required hosted QC/Docs/privacy remain pending"],
+  "expected_blockers": ["Hosted runner unavailability", "Stale candidate source", "Actions policy refusal", "Missing original event artifact"],
+  "blocker_owner": "implementation owner for local evidence; repository owner for receiving and external gates",
+  "fallback_path": "Retain exact local candidate and refusal evidence; complete independent review; keep receiving and event coverage open",
+  "source_access_status": "open",
+  "restricted_payload_policy": {
+    "commit_policy": "Only one read-only workflow, four new track files and two Conductor registry/dependency links",
+    "local_only_artifacts": ["Original execution archives", "Local candidate and source identity receipts"],
+    "blocked_patterns": ["Credentials", "Private repository contents", "Licensed ontology payloads", "Translation or source-ingestion approvals"],
+    "required_evidence": ["Exact source and candidate trees", "Complete focused diff", "Existing privacy workflow result"]
+  },
+  "fail_fast_probe": {
+    "required": true,
+    "scope": "Existing renderer with immutable pin and intended events; mutable revision and observer subscription refusal fixtures",
+    "success_criteria": "Read-only caller parses; both existing invalid-input guards refuse; no native inference or remote mutation"
+  },
+  "artifact_contract": {
+    "required_before_phase_1_completion": ["Exact caller bytes", "Specification and plan", "Native tree and focused Conductor validation", "Independent review"],
+    "conditional_outputs": ["Original hosted validation and detection artifacts after authorised publication", "Received tree and event receipts after merge"],
+    "excluded_until_policy_allows": ["Direct PR-target events", "Private observation inputs", "Model execution", "Candidate publication writer"]
+  },
+  "priority": "P1",
+  "parallel_group": "read-only-conflict-detection",
+  "write_owner": "estate coverage implementation agent",
+  "merge_owner": "repository owner through coordinating ordinary PR lane",
+  "automation_readiness": {
+    "candidate_preparation": true,
+    "hosted_checks_observed": false,
+    "received": false,
+    "events_witnessed": false,
+    "model_or_writer_authority": false
+  },
+  "agent_telemetry": {
+    "implementation": "in-session agent",
+    "independent_review": "pending",
+    "model_execution": false,
+    "runtime": "native focused validation; Windows Pixi qualification pending",
+    "controller_revision": "47d11100b2be3174c9f00d2031e532e3171eb304"
+  },
+  "review_handoff": ["Check exact pins, permissions and source preservation", "Review existing QC/Docs/privacy originals before receiving", "Separate installation from actual event and estate coverage"],
+  "base_commit": "f76a491ca7e21e47003cf354827139ad14f2705d",
+  "base_tree": "c40aba7ec32c19848c39ab9f9e76571fa1a404cf"
+}
