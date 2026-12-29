@@ -1,8 +1,9 @@
 # Read-only conflict detection plan
 
 Status: in progress. PR #40 remains unreceived. Its original feature-branch
-push is witnessed; required Windows lint is held pending native validator
-compatibility and fresh receiving checks.
+push is witnessed. Native Windows workflow-validator compatibility is now
+witnessed; a subsequent test-style lint failure and fresh full receiving
+checks remain open.
 
 ## Phase 0: Dependency, Blocker, Source, and Automation Gates
 
@@ -163,3 +164,38 @@ It reports one repository, two controller API requests, no preparation,
 handoff or model execution, and ephemeral state. This witness precedes the
 compatibility amendment and default-branch receiving. It establishes no
 direct PR-target, nondefault-target, private or universal coverage.
+
+## Native compatibility result and test-style follow-through
+
+The reviewed compatibility amendment was published at
+`be5521cd9dba20852b8bd184bc7afa8f43c2bf76`, tree
+`444b4062b64ff8f914eefaa78bf625c52039c9e3`. Actual Windows QC run
+[52560696019](https://github.com/edithatogo/hpo-translations/actions/runs/52560696019)
+tested merge `1a5e315f8d79191cdb6d3740799b567749dbb789` with that same tree.
+Python 3.14.6 executed all 307 tests successfully in 7.391 seconds; translation,
+Conductor and the remaining ontology/governance/drift checks passed.
+
+The native workflow validator then verified and executed the declared Windows
+asset: archive SHA-256
+`7a0e1a2466029df6b57e0e2690951a05339d05155fb7a4be80a8b14dc81586b8`,
+executable SHA-256
+`6461c4d9596250325a7a9f3f147bbbeb562a4c99be9df2e4b35eadfd234a9ca2`.
+It reported kjanat/actionlint 1.17.1 for Windows/amd64 and passed the unchanged
+no-argument workflow validation, including the caller's cache restriction.
+The following Ruff 0.15.18 task failed SIM117 in the new archive-budget test,
+which nested two context-manager statements. Downstream format and type
+checks were not reached. The original log SHA-256 is
+`4d854beb195ffa6a063a96292f1700191d50f4ee558e4a7073a2402b1cf25596`;
+the independent negative receipt SHA-256 is
+`c0ee31e3d762276bc1963b930204047a60e89a53a6dadfa5c744b4501dae0ad5`.
+
+The bounded correction combines those test contexts without changing the
+assertion, execution order, native runner, caller, dependency graph or any
+lint rule. The original failed run remains a negative result. Actual complete
+QC, Docs and privacy on the final corrected source remain receiving gates.
+Amended Docs run `52560695788` passed Vale for 23 README/docs files. Privacy
+run `52560695808` completed all ten changed files with zero blocking findings
+and one advisory email match on unchanged `pixi.toml` author metadata; that
+advisory is retained, not suppressed. The feature observer `52560684986`
+observed the exact amended PR head/base as clear, without preparation or
+model execution. These observations still precede default-branch receiving.

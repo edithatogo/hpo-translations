@@ -31,9 +31,12 @@ class ActionlintTests(unittest.TestCase):
             self.assertEqual(list(destination.iterdir()), [])
 
     def test_archive_budget_precedes_parsing(self) -> None:
-        with tempfile.TemporaryDirectory() as directory, mock.patch.object(run_actionlint, "MAX_ARCHIVE_BYTES", 8):
-            with self.assertRaisesRegex(ValueError, "archive budget"):
-                run_actionlint.verified_executable(b"not a zip", Path(directory))
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            mock.patch.object(run_actionlint, "MAX_ARCHIVE_BYTES", 8),
+            self.assertRaisesRegex(ValueError, "archive budget"),
+        ):
+            run_actionlint.verified_executable(b"not a zip", Path(directory))
 
     def test_missing_executable_is_refused(self) -> None:
         payload = archive_bytes("different.exe")
